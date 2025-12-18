@@ -7,6 +7,7 @@ import animalsRoutes from "./routes/animals.routes.js";
 import vetsRoutes from "./routes/veterinarians.routes.js";
 import visitsRoutes, { listAnimalVisits } from "./routes/visits.routes.js";
 import vaccinesRoutes from "./routes/vaccines.routes.js";
+import authRoutes from "./routes/auth.routes.js"; 
 
 import { asyncHandler } from "./utils/asyncHandler.js";
 import { notFound } from "./middlewares/notFound.middleware.js";
@@ -28,18 +29,19 @@ app.get("/", (req, res) => {
     res.json({
         name: "Patte & Cie API",
         status: "ok",
-        endpoints: ["/health", "/api/owners", "/api/animals", "/api/vets", "/api/visits", "/api/vaccines", "/api/animals/:id/visits"],
+        endpoints: ["/health", "/api/auth", "/api/owners", "/api/animals", "/api/vets", "/api/visits", "/api/vaccines", "/api/animals/:id/visits"],  
     });
 });
 
 // Routes REST
+app.use("/api/auth", authRoutes); 
 app.use("/api/owners", ownersRoutes);
 app.use("/api/animals", animalsRoutes);
 app.use("/api/vets", vetsRoutes);
 app.use("/api/visits", visitsRoutes);
 app.use("/api/vaccines", vaccinesRoutes);
 
-// BONUS: visites d’un animal
+// BONUS: visites d'un animal
 app.get("/api/animals/:id/visits", asyncHandler(listAnimalVisits));
 
 // 404 + erreurs (toujours à la fin)
